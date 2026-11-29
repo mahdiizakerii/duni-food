@@ -1,57 +1,69 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/LinearLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:fitsSystemWindows="true"
-    tools:context=".MainActivity">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
-        android:elevation="8dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/shape_background_top"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <FrameLayout
+        <LinearLayout
+            android:elevation="8dp"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:background="@drawable/shape_background_top"
+            android:orientation="vertical">
 
-            <ImageView
-                android:background="transparent"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end|center_vertical|end"
-                android:src="@drawable/baseline_add_circle_24" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <TextView
-                android:textColor="@color/md_theme_onSurface"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start|center_vertical"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Duni Food"
-                android:textSize="36dp" />
-        </FrameLayout>
 
-        <EditText
-            android:padding="12dp"
-            android:layout_margin="12dp"
-            android:hint="find food ..."
-            android:drawablePadding="8dp"
-            android:background="@drawable/shape_circle"
+
+                <TextView
+                    android:textColor="@color/md_theme_onSurface"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Duni Food"
+                    android:textSize="36dp" />
+
+            </FrameLayout>
+
+            <EditText
+                android:padding="12dp"
+                android:layout_margin="12dp"
+                android:hint="find food ..."
+                android:drawablePadding="8dp"
+                android:background="@drawable/shape_circle"
+                android:layout_width="match_parent"
+                android:drawableStart="@drawable/baseline_search_24"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            tools:listitem="@layout/itemfood"
+            android:id="@+id/recyclerMain"
             android:layout_width="match_parent"
-            android:drawableStart="@drawable/baseline_search_24"
-            android:layout_height="wrap_content"/>
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
     </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerMain"
-        tools:listitem="@layout/itemfood"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_margin="16dp"
+        android:src="@drawable/baseline_add_24"
+        app:backgroundTint="?attr/colorOnSurface"
+        app:tint="?attr/colorSurface"
+        app:elevation="8dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

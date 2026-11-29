@@ -1,6 +1,6 @@
 package com.example.dunifood
 
-data class food(
+data class Food(
     val txtName : String ,
     val txtPrice : String,
     val txtCity : String,

@@ -1,7 +1,6 @@
 package com.example.dunifood
 
 import android.content.Context
-import android.media.Rating
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +12,7 @@ import com.bumptech.glide.Glide
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 
 
-class FoodAdapter (private val data: List<food>,private val context: Context): RecyclerView.Adapter<FoodAdapter.FoodViewHolder>(){
+class FoodAdapter (private val data: ArrayList<Food>, private val context: Context): RecyclerView.Adapter<FoodAdapter.FoodViewHolder>(){
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
