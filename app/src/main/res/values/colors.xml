@@ -138,6 +138,7 @@
     <color name="md_theme_surfaceContainerLowest_highContrast">#FFFFFF</color>
     <color name="md_theme_surfaceContainerLow_highContrast">#FFEDEA</color>
     <color name="md_theme_surfaceContainer_highContrast">#F1DFDC</color>
+    <color name="rating_star">#FFC107</color>
     <color name="md_theme_surfaceContainerHigh_highContrast">#E2D1CE</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#D4C3C0</color>
 </resources>

@@ -83,6 +83,7 @@
     <color name="md_theme_secondaryFixedDim_mediumContrast">#E7BDB2</color>
     <color name="md_theme_onSecondaryFixedVariant_mediumContrast">#4B2F28</color>
     <color name="md_theme_tertiaryFixed_mediumContrast">#F5E1A7</color>
+    <color name="rating-star">#FFC107</color>
     <color name="md_theme_onTertiaryFixed_mediumContrast">#171100</color>
     <color name="md_theme_tertiaryFixedDim_mediumContrast">#D8C58D</color>
     <color name="md_theme_onTertiaryFixedVariant_mediumContrast">#41350A</color>
