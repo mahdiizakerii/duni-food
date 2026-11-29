@@ -5,9 +5,8 @@
     android:layout_width="match_parent"
     android:layout_marginStart="8dp"
     android:layout_marginEnd="8dp"
-    android:layout_marginTop="4dp"
     android:layout_marginBottom="4dp"
-    android:layout_height="160dp">
+    android:layout_height="110dp">
 
 
     <ImageView
@@ -26,7 +25,6 @@
         android:layout_marginStart="8dp"
         android:fontFamily="@font/poppin_bold"
         android:text="fusha asian"
-        android:textFontWeight="12"
         app:layout_constraintStart_toEndOf="@+id/imageView"
         app:layout_constraintTop_toTopOf="@+id/imageView" />
 
@@ -57,7 +55,7 @@
         app:layout_constraintTop_toBottomOf="@+id/txtFoodPrice" />
 
     <RatingBar
-        android:progressTint="@color/rating_star"
+        android:progressTint="@color/star"
         android:rating="3.5"
         android:id="@+id/ratingBar"
         style="@style/Widget.AppCompat.RatingBar.Small"
@@ -69,13 +67,14 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:textSize="14dp"
         android:id="@+id/txtRatingFood"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="90 rating"
+        android:textSize="14dp"
         app:layout_constraintEnd_toEndOf="@+id/ratingBar"
         app:layout_constraintStart_toStartOf="@+id/ratingBar"
-        app:layout_constraintTop_toBottomOf="@+id/ratingBar" />
+        app:layout_constraintTop_toBottomOf="@+id/ratingBar"
+        tools:ignore="TextSizeCheck" />
 </androidx.constraintlayout.widget.ConstraintLayout>
