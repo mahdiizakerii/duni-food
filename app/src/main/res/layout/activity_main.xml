@@ -51,7 +51,7 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerMain"
-        tools:listitem="@layout/item_food"
+        tools:listitem="@layout/itemfood"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 </LinearLayout>

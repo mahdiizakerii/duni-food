@@ -8,10 +8,6 @@ android {
         version = release(37)
     }
 
-    buildFeatures {
-        viewBinding = true
-    }
-
     defaultConfig {
         applicationId = "com.example.dunifood"
         minSdk = 29
@@ -45,5 +41,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    implementation ("com.github.bumptech.glide:glide:5.0.10")
+    implementation("jp.wasabeef:glide-transformations:4.3.0")
 
 }
