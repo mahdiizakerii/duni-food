@@ -1,5 +1,5 @@
 <resources>
-    <color name="md_theme_primary">#D45541</color>
+    <color name="md_theme_primary">#FF5722</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_primaryContainer">#FFDAD4</color>
     <color name="md_theme_onPrimaryContainer">#73342A</color>
