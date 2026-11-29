@@ -44,7 +44,7 @@ class FoodAdapter (private val data: ArrayList<Food>, private val context: Conte
             txtName.text = data[position].txtName
             txtCity.text = data[position].txtCity
             txtPrice.text = data[position].txtPrice
-            txtDistance.text = data[position].txtDistance
+            txtDistance.text = data[position].txtDistance.toString()
             rating.rating = data[position].rating
 
             Glide
@@ -55,5 +55,8 @@ class FoodAdapter (private val data: ArrayList<Food>, private val context: Conte
         }
 
     }
-
+    fun addFood(newFood :Food) {
+        data.add(0,newFood)
+        notifyItemInserted(0)
+    }
 }
