@@ -6,13 +6,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/dialog_edtNameFood"
+
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <com.google.android.material.textfield.TextInputEditText
             android:hint="food name.."
+            android:id="@+id/dialog_edtNameFood"
             android:layout_marginTop="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
@@ -21,12 +22,13 @@
 
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:id="@+id/dialog_edtCityFood"
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <com.google.android.material.textfield.TextInputEditText
             android:hint="city name .."
+            android:id="@+id/dialog_edtCityFood"
             android:layout_marginTop="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
@@ -35,13 +37,14 @@
 
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:id="@+id/dialog_edtPriceFood"
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <com.google.android.material.textfield.TextInputEditText
             android:inputType="number"
             android:hint="price .."
+            android:id="@+id/dialog_edtPriceFood"
             android:layout_marginTop="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
@@ -50,13 +53,14 @@
 
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:id="@+id/dialog_edtDistance"
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <com.google.android.material.textfield.TextInputEditText
             android:hint="distance .."
             android:layout_marginTop="10dp"
+            android:id="@+id/dialog_edtDistance"
             android:inputType="number"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>

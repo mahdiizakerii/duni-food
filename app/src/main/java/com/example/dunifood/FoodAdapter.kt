@@ -1,62 +1,77 @@
 package com.example.dunifood
 
-import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.RatingBar
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.dunifood.data.model.Food
+import com.example.dunifood.data.repository.FoodRepository
+import com.example.dunifood.databinding.ItemfoodBinding
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 
 
-class FoodAdapter (private val data: ArrayList<Food>, private val context: Context): RecyclerView.Adapter<FoodAdapter.FoodViewHolder>(){
+class FoodAdapter(
+    private val foods: FoodRepository,
+    private val onFoodLongClick: (Food, Int) -> Unit
+) : RecyclerView.Adapter<FoodAdapter.FoodViewHolder>() {
+
+    inner class FoodViewHolder(
+        private val binding: ItemfoodBinding,
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(food: Food) {
+            binding.txtFoodName.text = food.Name
+            binding.txtFoodCity.text = food.City
+            binding.txtFoodPrice.text = food.Price
+            binding.txtFoodDistance.text = food.Distance.toString()
+
+            Glide.with(binding.root)
+                .load(food.urlImage)
+                .transform(RoundedCornersTransformation(16, 4))
+                .into(binding.imgMain)
+
+            binding.root.setOnLongClickListener {
+                val position = adapterPosition
+
+                if (position != RecyclerView.NO_POSITION) {
+                    onFoodLongClick(foods.getFoods()[position], position)
+                }
+
+                true
+            }
+        }
+    }
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): FoodViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.itemfood, parent , false)
-        return FoodViewHolder(view)
+        val binding = ItemfoodBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+
+        return FoodViewHolder(binding)
     }
 
     override fun onBindViewHolder(
         holder: FoodViewHolder,
         position: Int
     ) {
-        holder.bindData(position)
+        holder.bind(foods.getFoods()[position])
     }
 
-    override fun getItemCount(): Int {
-        return data.size
-    }
+    override fun getItemCount() = foods.getFoods().size
 
-    inner class FoodViewHolder(itemView :View,) :RecyclerView.ViewHolder(itemView){
-        val imgMain = itemView.findViewById<ImageView>(R.id.imgMain)
-        val txtName = itemView.findViewById<TextView>(R.id.txtFoodName)
-        val txtCity = itemView.findViewById<TextView>(R.id.txtFoodCity)
-        val txtPrice = itemView.findViewById<TextView>(R.id.txtFoodPrice)
-        val rating = itemView.findViewById<RatingBar>(R.id.rating)
-        val txtDistance = itemView.findViewById<TextView>(R.id.txtFoodDistance)
-
-        fun bindData (position: Int){
-            txtName.text = data[position].txtName
-            txtCity.text = data[position].txtCity
-            txtPrice.text = data[position].txtPrice
-            txtDistance.text = data[position].txtDistance.toString()
-            rating.rating = data[position].rating
-
-            Glide
-                .with(context)
-                .load(data[position].urlImage)
-                .transform(RoundedCornersTransformation(16 ,4))
-                .into(imgMain)
-        }
-
-    }
-    fun addFood(newFood :Food) {
-        data.add(0,newFood)
+    fun addFood(food: Food) {
+        foods.addFood(food)
         notifyItemInserted(0)
     }
+
+    fun removeFood(position: Int) {
+        foods.removeFood(position)
+        notifyItemRemoved(position)
+    }
+
 }
