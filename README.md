@@ -1,19 +1,56 @@
 # Duni Food
 
-A project focused on food and its related services.
+An Android application for browsing and managing food and restaurant listings.
 
-## About
+## Features
 
-Duni Food is currently under development. More information about the project, its features, and setup will be added as development progresses.
+- Display food and restaurant items in a scrollable list.
+- Search items by name or city.
+- Add new items.
+- Edit existing items.
+- Delete items.
+- Show item details such as price, city, distance, rating, and image.
+
+## Tech Stack
+
+- **Language:** Kotlin
+- **Platform:** Android
+- **UI:** XML layouts, ViewBinding, RecyclerView
+- **Components:** AndroidX, Material Components
+- **Image Loading:** Glide
+
+## Project Structure
+
+```
+app/
+└── src/main/
+    ├── java/com/example/dunifood/
+    │   └── data/
+    │       ├── model/       # Food data model
+    │       ├── repository/  # Food data and operations
+    │       └── ui/          # Main screen and list adapter
+    └── res/
+        ├── layout/          # XML layouts
+        ├── drawable/        # Images and drawable resources
+        └── values/          # App resources and themes
+```
 
 ## Getting Started
 
-Setup and installation instructions will be added soon.
+1. Clone the repository:
 
-## Contributing
+   ```bash
+   git clone https://github.com/mahdiizakerii/duni-food.git
+   ```
 
-Contributions and suggestions are welcome.
+2. Open the project in **Android Studio**.
+3. Allow Gradle to sync and install the required dependencies.
+4. Run the **app** configuration on an Android device or emulator.
+
+## Notes
+
+The current food entries are sample data stored in memory by the repository. Changes made while using the app are not persisted after the app process is restarted.
 
 ## License
 
-No license has been specified yet.
+This project is licensed under the [MIT License](LICENSE).
