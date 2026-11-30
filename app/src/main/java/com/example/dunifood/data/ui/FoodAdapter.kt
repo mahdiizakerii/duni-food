@@ -1,4 +1,4 @@
-package com.example.dunifood
+package com.example.dunifood.data.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -12,7 +12,8 @@ import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 
 class FoodAdapter(
     private val foods: FoodRepository,
-    private val onFoodLongClick: (Food, Int) -> Unit
+    private val onFoodLongClick: (Food, Int) -> Unit,
+    private val onFoodClick: (Food, Int) -> Unit
 ) : RecyclerView.Adapter<FoodAdapter.FoodViewHolder>() {
 
     inner class FoodViewHolder(
@@ -38,6 +39,14 @@ class FoodAdapter(
                 }
 
                 true
+            }
+
+            binding.root.setOnClickListener {
+                val position = adapterPosition
+
+                if (position != RecyclerView.NO_POSITION) {
+                    onFoodClick(foods.getFoods()[position], position)
+                }
             }
         }
     }
@@ -72,6 +81,11 @@ class FoodAdapter(
     fun removeFood(position: Int) {
         foods.removeFood(position)
         notifyItemRemoved(position)
+    }
+
+    fun updateFood(newFood: Food , pos :Int) {
+        foods.updateFood(newFood , pos)
+        notifyItemChanged(pos)
     }
 
 }

@@ -68,7 +68,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <Button
-        android:id="@+id/btnAdd"
+        android:id="@+id/btnUpdate"
         android:layout_margin="32dp"
         android:layout_gravity="center_horizontal"
         app:icon="@drawable/baseline_done_24"

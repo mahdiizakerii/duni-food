@@ -126,4 +126,10 @@ class FoodRepository {
             numOfRating = (1..150).random()
         )
     }
+
+    fun updateFood(newFood: Food, position: Int) {
+        if (position in foods.indices) {
+            foods[position] = newFood
+        }
+    }
 }

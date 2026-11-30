@@ -1,4 +1,4 @@
-package com.example.dunifood
+package com.example.dunifood.data.ui
 
 import android.os.Bundle
 import android.widget.Button
@@ -9,10 +9,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.dunifood.R
 import com.example.dunifood.data.model.Food
 import com.example.dunifood.data.repository.FoodRepository
 import com.example.dunifood.databinding.ActivityMainBinding
 import com.example.dunifood.databinding.DeleteItemBinding
+import com.example.dunifood.databinding.UpdateItemBinding
 
 @Suppress("UNCHECKED_CAST")
 class MainActivity : AppCompatActivity() {
@@ -25,10 +27,15 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
-        myAdapter = FoodAdapter(foodRepository) { food, position ->
-            showDeleteDialog(food, position)
-        }
+        myAdapter = FoodAdapter(
+            foodRepository,
+            onFoodClick = { food, position ->
+                showUpdateDialog(food, position)
+            },
+            onFoodLongClick = { food, position ->
+                showDeleteDialog(food, position)
+            }
+        )
         binding.recyclerMain.adapter = myAdapter
         binding.recyclerMain.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         binding.fabAdd.setOnClickListener {
@@ -40,7 +47,7 @@ class MainActivity : AppCompatActivity() {
             dialog.create()
             dialog.show()
 
-            dialogView.findViewById<Button>(R.id.btnAdd).setOnClickListener {
+            dialogView.findViewById<Button>(R.id.btnUpdate).setOnClickListener {
 
                 if(
                     dialogView.findViewById<EditText>(R.id.dialog_edtNameFood).length() > 0 &&
@@ -82,6 +89,49 @@ class MainActivity : AppCompatActivity() {
 
         dialogBinding.btnDone.setOnClickListener {
             myAdapter.removeFood(position)
+            dialog.dismiss()
+        }
+    }
+
+    private fun showUpdateDialog(food: Food, position: Int) {
+
+        val dialog = AlertDialog.Builder(this).create()
+        val dialogBinding = UpdateItemBinding.inflate(layoutInflater)
+
+        dialog.setView(dialogBinding.root)
+
+        dialogBinding.dialogEdtNameFood.setText(food.Name)
+        dialogBinding.dialogEdtCityFood.setText(food.City)
+        dialogBinding.dialogEdtPriceFood.setText(food.Price)
+        dialogBinding.dialogEdtDistance.setText(food.Distance.toString())
+
+        dialog.show()
+
+        dialogBinding.btnUpdate.setOnClickListener {
+
+            val name = dialogBinding.dialogEdtNameFood.text.toString()
+            val city = dialogBinding.dialogEdtCityFood.text.toString()
+            val price = dialogBinding.dialogEdtPriceFood.text.toString()
+            val distance = dialogBinding.dialogEdtDistance.text.toString().toDoubleOrNull()
+
+            if (name.isBlank() || city.isBlank() || price.isBlank() || distance == null) {
+                Toast.makeText(
+                    this,
+                    "لطفا مقادیر معتبر وارد کنید",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
+
+            val updatedFood = food.copy(
+                Name = name,
+                City = city,
+                Price = price,
+                Distance = distance
+            )
+
+            myAdapter.updateFood(updatedFood, position)
+
             dialog.dismiss()
         }
     }
