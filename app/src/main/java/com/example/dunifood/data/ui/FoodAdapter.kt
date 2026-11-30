@@ -10,7 +10,6 @@ import com.example.dunifood.data.repository.FoodRepository
 import com.example.dunifood.databinding.ItemfoodBinding
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 
-
 class FoodAdapter(
     private val foods: FoodRepository,
     private val onFoodLongClick: (Food, Int) -> Unit,
@@ -26,28 +25,27 @@ class FoodAdapter(
             binding.txtFoodName.text = food.Name
             binding.txtFoodCity.text = food.City
             binding.txtFoodPrice.text = food.Price
-            binding.txtFoodDistance.text = food.Distance.toString()
+            binding.txtFoodDistance.text = "${food.Distance} miles away"
+            binding.ratingBar.rating = food.rating
+            binding.rating.text = "${food.rating} (${food.numOfRating})"
 
             Glide.with(binding.root)
                 .load(food.urlImage)
-                .transform(RoundedCornersTransformation(16, 4))
+                .transform(RoundedCornersTransformation(16, 0))
                 .into(binding.imgMain)
 
             binding.root.setOnLongClickListener {
                 val position = adapterPosition
-
-                if (position != RecyclerView.NO_POSITION) {
-                    onFoodLongClick(foods.getFoods()[position], position)
+                if (position != RecyclerView.NO_POSITION && position in foodList.indices) {
+                    onFoodLongClick(foodList[position], position)
                 }
-
                 true
             }
 
             binding.root.setOnClickListener {
                 val position = adapterPosition
-
-                if (position != RecyclerView.NO_POSITION) {
-                    onFoodClick(foods.getFoods()[position], position)
+                if (position != RecyclerView.NO_POSITION && position in foodList.indices) {
+                    onFoodClick(foodList[position], position)
                 }
             }
         }
@@ -74,23 +72,25 @@ class FoodAdapter(
 
     fun addFood(food: Food) {
         foods.addFood(food)
+        foodList = foods.getFoods()
         notifyItemInserted(0)
     }
 
     fun removeFood(position: Int) {
         foods.removeFood(position)
+        foodList = foods.getFoods()
         notifyItemRemoved(position)
     }
 
-    fun updateFood(newFood: Food , pos :Int) {
-        foods.updateFood(newFood , pos)
+    fun updateFood(newFood: Food, pos: Int) {
+        foods.updateFood(newFood, pos)
+        foodList = foods.getFoods()
         notifyItemChanged(pos)
     }
+
     @SuppressLint("NotifyDataSetChanged")
     fun filterFoods(result: List<Food>) {
         foodList = result
         notifyDataSetChanged()
     }
-
-
 }

@@ -1,82 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_marginStart="8dp"
-    android:layout_marginEnd="8dp"
-    android:layout_marginBottom="4dp"
-    android:layout_height="110dp">
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
+    app:strokeWidth="0dp">
 
-
-    <ImageView
-        android:id="@+id/imgMain"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:importantForAccessibility="no"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/food1" />
-
-    <TextView
-        android:id="@+id/txtFoodName"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:fontFamily="@font/poppin_bold"
-        android:text="fusha asian"
-        app:layout_constraintStart_toEndOf="@+id/imgMain"
-        app:layout_constraintTop_toTopOf="@+id/imgMain"
-        tools:ignore="HardcodedText" />
+        android:padding="12dp">
 
-    <TextView
-        android:id="@+id/txtFoodCity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="asian sushi"
-        app:layout_constraintStart_toStartOf="@+id/txtFoodName"
-        app:layout_constraintTop_toBottomOf="@+id/txtFoodName" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgMain"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:srcCompat="@drawable/food1" />
 
-    <TextView
-        android:id="@+id/txtFoodPrice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="$ 12 vip"
-        app:layout_constraintStart_toStartOf="@+id/txtFoodCity"
-        app:layout_constraintTop_toBottomOf="@+id/txtFoodCity" />
+        <TextView
+            android:id="@+id/txtFoodName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/ratingBar"
+            app:layout_constraintStart_toEndOf="@+id/imgMain"
+            app:layout_constraintTop_toTopOf="@+id/imgMain"
+            tools:text="Burger Land" />
 
-    <TextView
-        android:id="@+id/txtFoodDistance"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="1.2 miles from you"
-        app:layout_constraintStart_toStartOf="@+id/txtFoodPrice"
-        app:layout_constraintTop_toBottomOf="@+id/txtFoodPrice" />
 
-    <RatingBar
-        android:progressTint="@color/star"
-        android:rating="3.5"
-        android:id="@+id/ratingBar"
-        style="@style/Widget.AppCompat.RatingBar.Small"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/txtFoodPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/txtFoodName"
+            app:layout_constraintTop_toBottomOf="@+id/txtFoodName"
+            tools:ignore="MissingConstraints"
+            tools:text="$15.50" />
 
-    <TextView
-        android:id="@+id/rating"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="90 rating"
-        android:textSize="14dp"
-        app:layout_constraintEnd_toEndOf="@+id/ratingBar"
-        app:layout_constraintStart_toStartOf="@+id/ratingBar"
-        app:layout_constraintTop_toBottomOf="@+id/ratingBar"
-        tools:ignore="TextSizeCheck" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/txtFoodCity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/colorOutline"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@+id/txtFoodPrice"
+            app:layout_constraintTop_toBottomOf="@+id/txtFoodPrice"
+            tools:text="Chicago" />
+
+        <TextView
+            android:id="@+id/txtFoodDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/colorOutline"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@+id/txtFoodCity"
+            app:layout_constraintTop_toBottomOf="@+id/txtFoodCity"
+            tools:text="3.8 miles away" />
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            style="@style/Widget.AppCompat.RatingBar.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="8dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:progressTint="@color/star"
+            android:rating="4.5"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/rating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/colorOutline"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/ratingBar"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar"
+            tools:text="4.8 (240)" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

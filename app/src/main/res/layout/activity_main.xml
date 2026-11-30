@@ -1,8 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,48 +11,58 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:elevation="8dp"
+            android:id="@+id/topBarContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/shape_background_top"
-            android:orientation="vertical">
+            android:background="@color/md_theme_primary"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
 
-            <FrameLayout
+            <TextView
+                android:id="@+id/txtAppTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Duni Food"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/md_theme_onPrimary"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
 
-
-
-                <TextView
-                    android:textColor="@color/md_theme_onSurface"
-                    android:layout_width="wrap_content"
+                <EditText
+                    android:id="@+id/edtSearch"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="start|center_vertical"
-                    android:fontFamily="@font/poppins_regular"
-                    android:text="Duni Food"
-                    android:textSize="36dp" />
+                    android:drawablePadding="12dp"
+                    android:hint="Search food or city..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textSize="15sp" />
 
-            </FrameLayout>
-
-            <EditText
-                android:padding="12dp"
-                android:layout_margin="12dp"
-                android:id="@+id/edtSearch"
-                android:hint="find food ..."
-                android:drawablePadding="8dp"
-                android:background="@drawable/shape_circle"
-                android:layout_width="match_parent"
-                android:drawableStart="@drawable/baseline_search_24"
-                android:layout_height="wrap_content"/>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
-            tools:listitem="@layout/itemfood"
             android:id="@+id/recyclerMain"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="88dp"
+            tools:listitem="@layout/itemfood" />
 
     </LinearLayout>
 
@@ -60,11 +71,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_margin="16dp"
+        android:layout_margin="20dp"
+        android:contentDescription="Add Food"
         android:src="@drawable/baseline_add_24"
         app:backgroundTint="?attr/colorOnSurface"
-        app:tint="?attr/colorSurface"
-        app:elevation="8dp" />
+        app:elevation="6dp"
+        app:tint="@color/md_theme_onPrimary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
