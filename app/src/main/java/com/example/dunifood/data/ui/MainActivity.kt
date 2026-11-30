@@ -1,6 +1,8 @@
 package com.example.dunifood.data.ui
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -38,6 +40,20 @@ class MainActivity : AppCompatActivity() {
         )
         binding.recyclerMain.adapter = myAdapter
         binding.recyclerMain.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+        binding.edtSearch.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(p0: Editable?) {}
+
+            override fun beforeTextChanged(
+                s: CharSequence?, start: Int, count: Int, after: Int
+            ) {}
+
+            override fun onTextChanged(
+                s: CharSequence?, start: Int, before: Int, count: Int
+            ) {
+                val result = foodRepository.searchFoods(s.toString())
+                myAdapter.filterFoods(result)
+            }
+        })
         binding.fabAdd.setOnClickListener {
 
             val dialog = AlertDialog.Builder(this)

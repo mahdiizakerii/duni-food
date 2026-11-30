@@ -1,5 +1,6 @@
 package com.example.dunifood.data.ui
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -13,7 +14,8 @@ import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 class FoodAdapter(
     private val foods: FoodRepository,
     private val onFoodLongClick: (Food, Int) -> Unit,
-    private val onFoodClick: (Food, Int) -> Unit
+    private val onFoodClick: (Food, Int) -> Unit,
+    private var foodList: List<Food> = foods.getFoods()
 ) : RecyclerView.Adapter<FoodAdapter.FoodViewHolder>() {
 
     inner class FoodViewHolder(
@@ -64,14 +66,11 @@ class FoodAdapter(
         return FoodViewHolder(binding)
     }
 
-    override fun onBindViewHolder(
-        holder: FoodViewHolder,
-        position: Int
-    ) {
-        holder.bind(foods.getFoods()[position])
+    override fun onBindViewHolder(holder: FoodViewHolder, position: Int) {
+        holder.bind(foodList[position])
     }
 
-    override fun getItemCount() = foods.getFoods().size
+    override fun getItemCount() = foodList.size
 
     fun addFood(food: Food) {
         foods.addFood(food)
@@ -87,5 +86,11 @@ class FoodAdapter(
         foods.updateFood(newFood , pos)
         notifyItemChanged(pos)
     }
+    @SuppressLint("NotifyDataSetChanged")
+    fun filterFoods(result: List<Food>) {
+        foodList = result
+        notifyDataSetChanged()
+    }
+
 
 }

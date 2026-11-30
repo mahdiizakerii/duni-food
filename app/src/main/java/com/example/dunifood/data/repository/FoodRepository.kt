@@ -132,4 +132,11 @@ class FoodRepository {
             foods[position] = newFood
         }
     }
+
+    fun searchFoods(query: String): List<Food> {
+        return foods.filter {
+            it.Name.contains(query, ignoreCase = true) ||
+                    it.City.contains(query, ignoreCase = true)
+        }
+    }
 }

@@ -36,6 +36,7 @@
             <EditText
                 android:padding="12dp"
                 android:layout_margin="12dp"
+                android:id="@+id/edtSearch"
                 android:hint="find food ..."
                 android:drawablePadding="8dp"
                 android:background="@drawable/shape_circle"
